@@ -57,13 +57,6 @@
             transition: all 0.3s ease;
         }
 
-        .category {
-            font-size: 0.9em;
-            opacity: 0.9;
-            margin-bottom: 10px;
-            font-weight: 500;
-        }
-
         .prompt {
             font-size: 1.8em;
             font-weight: bold;
@@ -125,44 +118,43 @@
         <button onclick="getRandomPrompt()">🎲 Generate Prompt</button>
         
         <div class="stats" id="stats">
-            Total prompts available: <strong>256</strong>
+            Total prompts available: <strong id="count">0</strong>
         </div>
     </div>
 
     <script>
-        const prompts = {
-            "Animals & Nature": ["Penguins", "Octopus", "Hedgehogs", "Hummingbirds", "Foxes", "Bees and Beehives", "Squirrels", "Jellyfish", "Owls at Night", "Garden Snails", "Peacocks", "Raccoons", "Swans", "Ladybugs", "Mushrooms"],
-            "Famous Artists & Art Movements": ["Matisse Cutouts", "Klimt", "Georgia O'Keeffe", "Picasso Blue Period", "Monet's Water Lilies", "Basquiat", "Art Nouveau", "Rothko", "Hokusai Waves", "Cassatt", "Toulouse-Lautrec", "Kandinsky", "Mondrian"],
-            "Food & Drink": ["Pizza Party", "Ice Cream Sundae", "Donuts", "Tacos", "Cheese Board", "Breakfast Spread", "Tea Party", "Farmers Market", "Soup Bowl", "Cupcakes", "Pasta"],
-            "Everyday Objects & Spaces": ["Keys and Keychains", "Window View", "Desk Clutter", "Bookshelf", "Garden Tools", "Vintage Cameras", "Glasses and Spectacles", "Kitchen Sink", "Houseplants", "Umbrellas", "Scissors Collection"],
-            "Historical & Cultural": ["Ancient Greece", "Renaissance", "Vikings", "Samurai", "Art Deco", "Victorian Era", "Ancient Rome", "Roaring Twenties", "Japanese Gardens", "Gothic Architecture"],
-            "Creative Challenges & Techniques": ["Non-Dominant Hand Challenge", "Negative Space", "5-Minute Sketches", "Blind Contour", "One Line Drawing", "Draw Without Looking", "Mirror Image", "Scribble Challenge", "Thumbnail Sketches", "Speed Drawing", "Grid Method", "Reverse Coloring", "Texture Study"],
-            "Seasons & Weather": ["Snow Day", "Autumn Colors", "Spring Blooms", "Rainy Day", "Summer Beach", "Foggy Morning", "Sunset Sky"],
-            "Pop Culture & Entertainment": ["Broadway Shows", "Classic Hollywood", "Album Covers Reimagined", "Comic Book Heroes", "Video Game Characters", "Children's Book Illustrations", "Detective Stories"],
-            "Memory & Personal": ["Childhood Home", "Favorite Vacation", "First Car", "Grandparent's Kitchen", "Old Photographs", "Family Traditions", "Favorite Teacher"],
-            "Miscellaneous Fun": ["Circus", "Hot Air Balloons", "Trains", "Kites", "Windmills", "Carousels"],
-            "Sophisticated Still Life & Interiors": ["Wine and Cheese", "Vintage Typewriter", "Antique Shop Treasures", "Reading Nook", "Kitchen Herbs in Pots", "Record Player and Vinyl", "Desk Lamp Study", "Coffee Table Books", "Fireplace Mantel", "Bar Cart", "Window Sill Arrangements", "Bathroom Vanity", "Tool Bench", "Sewing Machine", "Artist's Palette"],
-            "Travel & Architecture": ["Parisian Café", "Tuscan Villa", "New York Brownstones", "London Phone Booth", "Venice Canals", "Amsterdam Bicycles", "Greek Island Doors", "Prague Bridges", "Spanish Tiles", "Irish Countryside", "Moroccan Marketplace", "Scottish Highlands", "Swiss Chalets", "Portuguese Azulejos", "Turkish Bazaar"],
-            "Nostalgic & Memory-Based": ["Rotary Phone", "Cassette Tapes", "Drive-In Theater", "Analog Clock Collection", "Old Gas Station", "Vintage Suitcases", "Retro Diner", "Classic Jukebox", "Film Reels", "Polaroid Cameras", "Subway Map", "Neon Signs", "Phone Booth", "Ticket Stubs"],
-            "Cultural & Literary": ["Shakespeare", "Jane Austen", "Jazz Musicians", "Opera House", "Ballet Shoes", "Library Reading Room", "Hemingway", "Greek Mythology", "Art Gallery Interior", "Theater Masks", "Poetry Books", "Museum Artifacts", "Classical Composers", "Bookstore Stacks"],
-            "Nature with Sophistication": ["Botanical Garden", "Succulent Garden", "Herb Garden", "Bonsai Trees", "Orchids", "Wildflower Meadow", "Desert Landscape", "Mountain Vista", "Coastal Cliffs", "Forest Path", "Stone Garden", "Water Fountain", "Park Bench Scene", "Garden Gate"],
-            "Food & Dining Culture": ["Oysters on Ice", "French Pastries", "Market Fresh Produce", "Artisan Bread", "Charcuterie Board", "Espresso Bar", "Wine Cellar", "Sunday Roast", "Afternoon Tea Service", "Olive Oil and Bread", "Fruit Market", "Kitchen Copper Pots"],
-            "Lifestyle & Leisure": ["Yoga Studio", "Hiking Boots and Map", "Gardening Gloves and Trowel", "Knitting Basket", "Fishing Gear", "Golf Clubs", "Tennis Racket", "Sailing Boat", "Camping Gear", "Picnic Blanket Scene", "Beach Chair and Novel", "Hammock in Garden", "Bird Watching Binoculars", "Walking Stick and Hat", "Crossword and Coffee", "Sunday Newspaper"]
-        };
+        const prompts = [
+            "Penguins", "Octopus", "Hedgehogs", "Hummingbirds", "Foxes", "Bees and Beehives", "Squirrels", "Jellyfish", "Owls at Night", "Garden Snails", "Peacocks", "Raccoons", "Swans", "Ladybugs", "Mushrooms", "Shelter Dogs", "Gators", "Rainforest birds", "Birds", "Farmyard Animals", "Wild Things", "Pugs", "Gargoyles", "Crab", "Pet Portraits", "Dinosaurs", "Turtle", "Deep Sea Creatures", "Dogs", "Groundhog", "Dragon", "Manatee", "Kitten", "Fall leaves", "City Critters", "Moths and caterpillars", "Moo!", "Lobster", "Fishies", "National Moth Week", "Moose", "Duck", "Frogs", "Ay, Chihuahua", "Hippo", "Easy characters", "Owls", "Turkey Prep", "Bald Beauty", "Nature journal", "Cute Predators", "Cartoon dogs", "Mutt", "Haunted House", "Cute Animals", "Cat portraits", "Dog portraits", "Corgi", "Tigers", "Cats", "Fish", "Amos", "World Bee Day", "Nature journaling", "Bugs", "Bunnies", "Puppies", "Croc",
+            "Matisse Cutouts", "Klimt", "Georgia O'Keeffe", "Picasso Blue Period", "Monet's Water Lilies", "Basquiat", "Art Nouveau", "Rothko", "Hokusai Waves", "Cassatt", "Toulouse-Lautrec", "Kandinsky", "Mondrian", "Frida", "El Greco", "Beatrix Potter", "Dickens", "Hockney landscapes", "van Gogh postman", "van Gogh lullaby", "van Gogh's photo", "Haring", "Forever Fauve", "Mona Lisa", "Vermeer", "Cubism", "van Gogh's bedroom", "Warhol",
+            "Pizza Party", "Ice Cream Sundae", "Donuts", "Tacos", "Cheese Board", "Breakfast Spread", "Tea Party", "Farmers Market", "Soup Bowl", "Cupcakes", "Pasta", "Sushi", "Fruit Bowl", "Holiday Drinks", "The Big Salad", "Lunch", "Cactus flowers", "Candy", "Let's do coffee", "Cappuccino", "Hot Breakfast", "Wine and Cheese", "Oysters on Ice", "French Pastries", "Fresh Produce", "Artisan Bread", "Charcuterie Board", "Espresso Bar", "Wine Cellar", "Sunday Roast", "Afternoon Tea Service", "Fruit Market", "Junk Food", "Movie Candy",
+            "Window View", "Desk Clutter", "Bookshelf", "Garden Tools", "Vintage Cameras", "Glasses and Spectacles", "Kitchen Sink", "Houseplants", "Motorbike", "Bikes", "Puppets", "Coloring Book", "Cards", "Illuminated letter", "Typewriters", "Postcards", "Still Life with Clutter", "Shoe", "Chairs", "Vintage Typewriter", "Antique Shop Treasures", "Reading Nook", "Kitchen Herbs in Pots", "Record Player and Vinyl", "Desk Lamp Study", "Fireplace Mantel", "Bar Cart", "Bathroom Vanity", "Sewing Machine", "Artist's Palette", "Rotary Phone", "Cassette Tapes", "Analog Clock Collection", "Vintage Suitcases", "Film Reels", "Yestertech", "Polaroid Cameras", "Ticket Stubs", "Pens", "Tea cup", "Still Life", "Object", "Shoe lace", "Toothbrush",
+            "Ancient Greece", "Renaissance", "Vikings", "Samurai", "Art Deco", "Victorian Era", "Ancient Rome", "Roaring Twenties", "Japanese Gardens", "Gothic Architecture", "Aztecs", "1776", "Medieval", "Ancient Egypt", "1957 Yearbook", "Anne Frank", "India", "Freud",
+            "Non-Dominant Hand Challenge", "Negative Space", "5-Minute Sketches", "Blind Contour", "One Line Drawing", "Draw Without Looking", "Mirror Image", "Scribble Challenge", "Thumbnail Sketches", "Speed Drawing", "Grid Method", "Reverse Coloring", "Texture Study", "Memory Game", "Upside down", "Easy letter art", "Albums", "Lettering", "Eye witness", "Change is good", "Witness", "Drawing efficiency", "Ears", "Monochrome", "1, 2, 3 Portrait", "Be a witness", "Doodling like a kid", "Around the World in 80 Seconds", "Gallery", "Yestertech", "Blindfolded", "Inky Dink", "Drawing more clearly", "Mini Drawings in just a minute", "Drawing Lefty", "Fat Pen, Thin Pen", "Seeing in Squares", "Continuous line drawing", "Limited palette", "Light and shading", "Quick portraits", "Figure with iPad", "Hairstyles", "Memory map", "10 things", "Your last photo", "As you were", "Hands", "Reflections", "Doodling", "Lettering fun", "Art supply relay",
+            "Snow Day", "Autumn Colors", "Spring Blooms", "Rainy Day", "Summer Beach", "Giving thanks", "Spring flowers", "Leaves", "Cozy Cottage",
+            "Broadway Shows", "Classic Hollywood", "Album Covers", "Comic Book Heroes", "Children's Book Illustrations", "Detective Stories", "Celebrity Eyewitness", "Tour de France", "Movie Posters", "Nutcracker", "Friday the 13th", "Oz", "Harry Potter Day", "May the 4th be with you", "Tonys", "Beatles",
+            "Childhood Home", "Favorite Vacation", "First Car", "Grandparent's Kitchen", "Old Photographs", "Family Traditions", "Favorite Teacher", "Drawing from Memory", "Memory portrait", "1957 portraits", "3-Year Old Me", "Selfie", "Auto Biography", "Bad me", "Mini Mes", "Eyewitness", "Firefly", "Blunder: Inktober 16",
+            "Circus", "Hot Air Balloons", "Trains", "Windmills", "Carousels", "Zombie", "School picture", "Back to School", "Garage Sale", "Australia", "Stamps", "State Fair", "Wild West", "Picnic", "Mystery", "Day of the Dead", "Santa", "Happy Thanksgiving", "Gratitude", "Masks", "Ornaments", "Movember", "Beards and 'staches", "St. Pats", "Fashion", "Optimism Day", "33 Things", "Ranch Dressing", "Groupa Guys", "Year of the Tiger", "Teddy", "10 in 20", "New Years", "Xmas", "Making money", "Robots", "Accounting", "Olympic relay", "Valentine roses", "Farm", "Crash", "Puppy", "Beethoven", "The Year in Review", "Forgery", "Earth Day", "Charlie Chaplin", "Letters", "Hearts", "Aminals", "Bones", "Home", "Gratitude Journal", "Cute", "Birdies", "Mugshots", "Whatever", "Coloring", "Birthday Boys", "With Koosje",
+            "Wine and Cheese", "Vintage Typewriter", "Record Player and Vinyl", "Coffee Table Books", "Bar Cart", "Bathroom Vanity", "Tool Bench", "Sewing Machine", "Baker",
+            "Parisian Café", "Tuscan Villa", "New York Brownstones", "London Phone Booth", "Venice Canals", "Amsterdam Bicycles", "Greek Island Doors", "Irish Countryside", "Moroccan Marketplace", "Scottish Highlands", "Swiss Chalets", "Turkish Bazaar", "Lighthouse", "Hats", "Musical instruments", "Butterflies", "Flying", "Poets", "Buildings", "Landscapes",
+            "Rotary Phone", "Cassette Tapes", "Drive-In Theater", "Analog Clock", "Old Gas Station", "Vintage Suitcases", "Retro Diner", "Classic Jukebox", "Film Reels", "Polaroid Cameras", "Subway Map", "Neon Signs", "Phone Booth", "Ticket Stubs",
+            "Shakespeare", "Jane Austen", "Jazz Musicians", "Opera House", "Ballet Shoes", "Charles Dickens", "Hemingway", "Greek Mythology", "Theater Masks", "Poetry Books", "Classical Composers", "Books",
+            "Succulents", "Herb Garden", "Bonsai Trees", "Orchids", "Wildflower", "Desert Landscape", "Mountain Vista", "Coastal Cliffs", "Forest Path", "Stone Garden", "Water Fountain", "Park Bench", "Trees", "Flowers", "Castaway",
+            "Oysters", "French Pastries", "Market Fresh Produce", "Artisan Bread", "Charcuterie Board", "Espresso Bar", "Wine Cellar", "Sunday Roast", "Afternoon Tea Service", "Fruit Market",
+            "Hiking Boots", "Knitting Basket", "Fishing Gear", "Golf Clubs", "Tennis Racket", "Sailing Boat", "Camping", "Picnic", "Beach", "Bird Watching", "Broken resolutions", "Summer Fun", "Touchdown", "Ahoy", "Vehicles", "Kings", "Unleash your inner kid", "Cars",
+            "Draw Your Coffee Maker", "What You Wear", "Selfie Check In", "The Unmasked Project", "Selfies Keep You Sane", "Calligraphy Quotes", "Drawing from TV", "Drawing More Mugshots", "Drawing in the Kitchen", "Drawing Eyes", "Painting with Ink", "Drawing Glass",
+            "Portraits", "Portrait Artist of the Year", "Marty Feldman", "Distortion", "Tequila",
+            "Eds", "Knight in Shining Armor", "Coffee Klatch", "An insect", "Mona Lisa", "Draw everything in your pocket", "Halloween", "Thanksgiving", "Travel prep", "Drawing a series", "Epic Landscapes", "Cityscapes"
+        ];
+
+        document.getElementById('count').textContent = prompts.length;
 
         function getRandomPrompt() {
-            const categories = Object.keys(prompts);
-            const randomCategory = categories[Math.floor(Math.random() * categories.length)];
-            const categoryPrompts = prompts[randomCategory];
-            const randomPrompt = categoryPrompts[Math.floor(Math.random() * categoryPrompts.length)];
+            const randomPrompt = prompts[Math.floor(Math.random() * prompts.length)];
             
             const display = document.getElementById('promptDisplay');
             display.classList.add('animate');
             
-            display.innerHTML = `
-                <div class="category">${randomCategory}</div>
-                <div class="prompt">${randomPrompt}</div>
-            `;
+            display.innerHTML = `<div class="prompt">${randomPrompt}</div>`;
             
             setTimeout(() => display.classList.remove('animate'), 300);
         }
