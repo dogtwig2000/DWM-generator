@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draw With Me Random Prompt Selector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+
+        .prompt-display {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .category {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .prompt {
+            font-size: 1.8em;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        .prompt.placeholder {
+            opacity: 0.7;
+            font-size: 1.3em;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .stats {
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animate {
+            animation: pulse 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✏️ Draw With Me</h1>
+        <p class="subtitle">Random Prompt Selector</p>
+        
+        <div class="prompt-display" id="promptDisplay">
+            <div class="prompt placeholder">Click the button to get a drawing prompt!</div>
+        </div>
+        
+        <button onclick="getRandomPrompt()">🎲 Generate Prompt</button>
+        
+        <div class="stats" id="stats">
+            Total prompts available: <strong>256</strong>
+        </div>
+    </div>
+
+    <script>
+        const prompts = {
+            "Animals & Nature": ["Penguins", "Octopus", "Hedgehogs", "Hummingbirds", "Foxes", "Bees and Beehives", "Squirrels", "Jellyfish", "Owls at Night", "Garden Snails", "Peacocks", "Raccoons", "Swans", "Ladybugs", "Mushrooms"],
+            "Famous Artists & Art Movements": ["Matisse Cutouts", "Klimt", "Georgia O'Keeffe", "Picasso Blue Period", "Monet's Water Lilies", "Basquiat", "Art Nouveau", "Rothko", "Hokusai Waves", "Cassatt", "Toulouse-Lautrec", "Kandinsky", "Mondrian"],
+            "Food & Drink": ["Pizza Party", "Ice Cream Sundae", "Donuts", "Tacos", "Cheese Board", "Breakfast Spread", "Tea Party", "Farmers Market", "Soup Bowl", "Cupcakes", "Pasta"],
+            "Everyday Objects & Spaces": ["Keys and Keychains", "Window View", "Desk Clutter", "Bookshelf", "Garden Tools", "Vintage Cameras", "Glasses and Spectacles", "Kitchen Sink", "Houseplants", "Umbrellas", "Scissors Collection"],
+            "Historical & Cultural": ["Ancient Greece", "Renaissance", "Vikings", "Samurai", "Art Deco", "Victorian Era", "Ancient Rome", "Roaring Twenties", "Japanese Gardens", "Gothic Architecture"],
+            "Creative Challenges & Techniques": ["Non-Dominant Hand Challenge", "Negative Space", "5-Minute Sketches", "Blind Contour", "One Line Drawing", "Draw Without Looking", "Mirror Image", "Scribble Challenge", "Thumbnail Sketches", "Speed Drawing", "Grid Method", "Reverse Coloring", "Texture Study"],
+            "Seasons & Weather": ["Snow Day", "Autumn Colors", "Spring Blooms", "Rainy Day", "Summer Beach", "Foggy Morning", "Sunset Sky"],
+            "Pop Culture & Entertainment": ["Broadway Shows", "Classic Hollywood", "Album Covers Reimagined", "Comic Book Heroes", "Video Game Characters", "Children's Book Illustrations", "Detective Stories"],
+            "Memory & Personal": ["Childhood Home", "Favorite Vacation", "First Car", "Grandparent's Kitchen", "Old Photographs", "Family Traditions", "Favorite Teacher"],
+            "Miscellaneous Fun": ["Circus", "Hot Air Balloons", "Trains", "Kites", "Windmills", "Carousels"],
+            "Sophisticated Still Life & Interiors": ["Wine and Cheese", "Vintage Typewriter", "Antique Shop Treasures", "Reading Nook", "Kitchen Herbs in Pots", "Record Player and Vinyl", "Desk Lamp Study", "Coffee Table Books", "Fireplace Mantel", "Bar Cart", "Window Sill Arrangements", "Bathroom Vanity", "Tool Bench", "Sewing Machine", "Artist's Palette"],
+            "Travel & Architecture": ["Parisian Café", "Tuscan Villa", "New York Brownstones", "London Phone Booth", "Venice Canals", "Amsterdam Bicycles", "Greek Island Doors", "Prague Bridges", "Spanish Tiles", "Irish Countryside", "Moroccan Marketplace", "Scottish Highlands", "Swiss Chalets", "Portuguese Azulejos", "Turkish Bazaar"],
+            "Nostalgic & Memory-Based": ["Rotary Phone", "Cassette Tapes", "Drive-In Theater", "Analog Clock Collection", "Old Gas Station", "Vintage Suitcases", "Retro Diner", "Classic Jukebox", "Film Reels", "Polaroid Cameras", "Subway Map", "Neon Signs", "Phone Booth", "Ticket Stubs"],
+            "Cultural & Literary": ["Shakespeare", "Jane Austen", "Jazz Musicians", "Opera House", "Ballet Shoes", "Library Reading Room", "Hemingway", "Greek Mythology", "Art Gallery Interior", "Theater Masks", "Poetry Books", "Museum Artifacts", "Classical Composers", "Bookstore Stacks"],
+            "Nature with Sophistication": ["Botanical Garden", "Succulent Garden", "Herb Garden", "Bonsai Trees", "Orchids", "Wildflower Meadow", "Desert Landscape", "Mountain Vista", "Coastal Cliffs", "Forest Path", "Stone Garden", "Water Fountain", "Park Bench Scene", "Garden Gate"],
+            "Food & Dining Culture": ["Oysters on Ice", "French Pastries", "Market Fresh Produce", "Artisan Bread", "Charcuterie Board", "Espresso Bar", "Wine Cellar", "Sunday Roast", "Afternoon Tea Service", "Olive Oil and Bread", "Fruit Market", "Kitchen Copper Pots"],
+            "Lifestyle & Leisure": ["Yoga Studio", "Hiking Boots and Map", "Gardening Gloves and Trowel", "Knitting Basket", "Fishing Gear", "Golf Clubs", "Tennis Racket", "Sailing Boat", "Camping Gear", "Picnic Blanket Scene", "Beach Chair and Novel", "Hammock in Garden", "Bird Watching Binoculars", "Walking Stick and Hat", "Crossword and Coffee", "Sunday Newspaper"]
+        };
+
+        function getRandomPrompt() {
+            const categories = Object.keys(prompts);
+            const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+            const categoryPrompts = prompts[randomCategory];
+            const randomPrompt = categoryPrompts[Math.floor(Math.random() * categoryPrompts.length)];
+            
+            const display = document.getElementById('promptDisplay');
+            display.classList.add('animate');
+            
+            display.innerHTML = `
+                <div class="category">${randomCategory}</div>
+                <div class="prompt">${randomPrompt}</div>
+            `;
+            
+            setTimeout(() => display.classList.remove('animate'), 300);
+        }
+    </script>
+</body>
+</html>
